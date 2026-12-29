@@ -6,246 +6,7 @@ import { ArrowRight, Sparkles, TrendingUp, ShieldCheck } from "lucide-react";
 import ModernCalculator from "./ModernCalculator";
 import type { Calc } from "@/content/site";
 
-export interface CalculatorCardData {
-  slug: string;
-  title: string;
-  badge: string;
-  badgeType: "blue" | "emerald" | "purple" | "amber" | "rose" | "teal" | "cyan" | "pink" | "indigo" | "sky";
-  desc: string;
-  stat1Label: string;
-  stat1Val: string;
-  stat2Label: string;
-  stat2Val: string;
-}
-
-// 14 Core Investment Calculators matching Image 3 specification
-export const INVESTMENT_CALCULATOR_CARDS: CalculatorCardData[] = [
-  {
-    slug: "sip-calculator",
-    title: "SIP Calculator",
-    badge: "MOST POPULAR",
-    badgeType: "blue",
-    desc: "Calculate prospective wealth creation and rupee cost averaging via disciplined monthly systematic investments.",
-    stat1Label: "SAMPLE MONTHLY SIP",
-    stat1Val: "₹10,000 / mo",
-    stat2Label: "10-YR COMPOUNDING",
-    stat2Val: "₹23.23 Lakhs",
-  },
-  {
-    slug: "lumpsum-calculator",
-    title: "Lumpsum Calculator",
-    badge: "COMPOUNDING",
-    badgeType: "emerald",
-    desc: "Estimate prospective wealth growth for one-time investments with Rule of 72 doubling frequency benchmarks.",
-    stat1Label: "SAMPLE INVESTMENT",
-    stat1Val: "₹1,00,000",
-    stat2Label: "10-YR COMPOUNDING",
-    stat2Val: "₹3.11 Lakhs",
-  },
-  {
-    slug: "stp-calculator",
-    title: "STP Calculator",
-    badge: "SYSTEMATIC TRANSFER",
-    badgeType: "indigo",
-    desc: "Plan phased capital transfers from liquid debt to high-growth equity funds to mitigate market entry volatility.",
-    stat1Label: "TRANSFER MODE",
-    stat1Val: "Debt to Equity",
-    stat2Label: "PRIMARY BENEFIT",
-    stat2Val: "Rupee Averaging",
-  },
-  {
-    slug: "swp-calculator",
-    title: "SWP Calculator",
-    badge: "REGULAR CASHFLOW",
-    badgeType: "amber",
-    desc: "Design dependable, tax-efficient monthly income cashflows while keeping your core underlying capital invested.",
-    stat1Label: "SAMPLE CORPUS",
-    stat1Val: "₹50 Lakhs",
-    stat2Label: "MONTHLY CASHFLOW",
-    stat2Val: "₹35,000 / mo",
-  },
-  {
-    slug: "retirement-plan",
-    title: "Retirement Corpus Calculator",
-    badge: "FINANCIAL FREEDOM",
-    badgeType: "purple",
-    desc: "Determine your inflation-adjusted retirement corpus to enjoy lifelong financial independence and peace of mind.",
-    stat1Label: "TARGET CORPUS",
-    stat1Val: "Inflation Indexed",
-    stat2Label: "POST-RETIREMENT",
-    stat2Val: "Monthly SWP",
-  },
-  {
-    slug: "delay-plan",
-    title: "Investment Delay Calculator",
-    badge: "OPPORTUNITY COST",
-    badgeType: "rose",
-    desc: "Discover the staggering compounding wealth lost by delaying your investment start date by just a few years.",
-    stat1Label: "DELAY IMPACT",
-    stat1Val: "Exponential Loss",
-    stat2Label: "STARTING EARLY",
-    stat2Val: "Compounding Edge",
-  },
-  {
-    slug: "life-insurance-plan",
-    title: "Life Insurance Calculator",
-    badge: "FAMILY PROTECTION",
-    badgeType: "teal",
-    desc: "Calculate your ideal family term insurance cover using scientific Human Life Value (HLV) principles.",
-    stat1Label: "METHODOLOGY",
-    stat1Val: "HLV Formula",
-    stat2Label: "COVERAGE GOAL",
-    stat2Val: "Debt & Income Free",
-  },
-  {
-    slug: "emi-plan",
-    title: "EMI Calculator",
-    badge: "LOAN REPAYMENT",
-    badgeType: "cyan",
-    desc: "Calculate exact home or personal loan EMIs, interest outgo breakdown, and accelerated payoff schedules.",
-    stat1Label: "SAMPLE LOAN",
-    stat1Val: "₹25 Lakhs",
-    stat2Label: "SCHEDULE",
-    stat2Val: "Monthly Principal/Int",
-  },
-  {
-    slug: "calculator.php",
-    title: "TAX Calculator",
-    badge: "TAX SAVING",
-    badgeType: "blue",
-    desc: "Compare Old vs New Tax Regime deductions, Section 80C mutual funds, and optimize your annual tax liability.",
-    stat1Label: "TAX REGIMES",
-    stat1Val: "Old vs New",
-    stat2Label: "ELSS BENEFIT",
-    stat2Val: "Sec 80C Deductions",
-  },
-  {
-    slug: "marriage-plan",
-    title: "Marriage Expense Calculator",
-    badge: "FAMILY MILESTONE",
-    badgeType: "pink",
-    desc: "Plan a dedicated investment bucket for your child's wedding factoring in 10%+ ceremonial lifestyle inflation.",
-    stat1Label: "TARGET HORIZON",
-    stat1Val: "7 to 18 Years",
-    stat2Label: "FINANCIAL PEACE",
-    stat2Val: "100% Debt Free",
-  },
-  {
-    slug: "education-plan",
-    title: "Education Cost Calculator",
-    badge: "HIGHER STUDIES",
-    badgeType: "indigo",
-    desc: "Secure target funding for premier university degrees in India or abroad with currency-adjusted SIP targets.",
-    stat1Label: "INFLATION FACTOR",
-    stat1Val: "10-12% Annual",
-    stat2Label: "GLOBAL STUDIES",
-    stat2Val: "Forex Hedged",
-  },
-  {
-    slug: "house-plan",
-    title: "Home Loan Calculator",
-    badge: "REAL ESTATE",
-    badgeType: "emerald",
-    desc: "Plan your down payment savings and estimate affordable home loan repayments without financial stress.",
-    stat1Label: "DOWN PAYMENT",
-    stat1Val: "20% Target",
-    stat2Label: "EMI BURDEN",
-    stat2Val: "Affordable Debt",
-  },
-  {
-    slug: "car-plan",
-    title: "Car Purchase Calculator",
-    badge: "VEHICLE PURCHASE",
-    badgeType: "amber",
-    desc: "Accumulate capital for your dream car through disciplined investing to purchase with minimum or zero debt.",
-    stat1Label: "TARGET TIME",
-    stat1Val: "2 to 5 Years",
-    stat2Label: "ADVANTAGE",
-    stat2Val: "Save Loan Interest",
-  },
-  {
-    slug: "vacation-plan",
-    title: "Vacation Budget Calculator",
-    badge: "TRAVEL & LEISURE",
-    badgeType: "sky",
-    desc: "Budget and save systematically for your annual domestic or international holiday dream trips.",
-    stat1Label: "TRIP FREQUENCY",
-    stat1Val: "Annual Holiday",
-    stat2Label: "FOLIO TYPE",
-    stat2Val: "Dedicated Goal",
-  },
-];
-
-export const MF_TOOLS_CARDS: CalculatorCardData[] = [
-  {
-    slug: "sip-performance",
-    title: "SIP Performance",
-    badge: "HISTORICAL RETURNS",
-    badgeType: "indigo",
-    desc: "Analyze historical rolling and point-to-point SIP returns across top-performing mutual fund schemes.",
-    stat1Label: "TRACKING PERIOD",
-    stat1Val: "3Y, 5Y & 10Y Rolling",
-    stat2Label: "DATABASE",
-    stat2Val: "All Registered AMCs",
-  },
-  {
-    slug: "stp-performance",
-    title: "STP Performance",
-    badge: "TRANSFER TRACKER",
-    badgeType: "blue",
-    desc: "Examine past performance and drawdown mitigation of systematic transfer plans in volatile market cycles.",
-    stat1Label: "BACKTESTING",
-    stat1Val: "Systematic Transfers",
-    stat2Label: "RISK SHIELD",
-    stat2Val: "Market Correction",
-  },
-  {
-    slug: "swp-performance",
-    title: "SWP Performance",
-    badge: "CASHFLOW LONGEVITY",
-    badgeType: "emerald",
-    desc: "Review historical monthly SWP withdrawal records, residual capital growth, and dividend yields.",
-    stat1Label: "CASHFLOW PROOF",
-    stat1Val: "Real Historical Data",
-    stat2Label: "CAPITAL HEALTH",
-    stat2Val: "Residual Corpus",
-  },
-  {
-    slug: "scheme-performance",
-    title: "Scheme Performance",
-    badge: "SCHEME ANALYTICS",
-    badgeType: "purple",
-    desc: "Comprehensive trailing and annual return comparisons across 40+ asset management companies in India.",
-    stat1Label: "CATEGORY FILTER",
-    stat1Val: "Equity / Debt / Hybrid",
-    stat2Label: "BENCHMARK",
-    stat2Val: "Nifty / Sensex Aligned",
-  },
-  {
-    slug: "fund-performance",
-    title: "Fund Performance",
-    badge: "QUARTILE RANKINGS",
-    badgeType: "amber",
-    desc: "Evaluate top-performing funds across Large, Mid, Small, Flexi Cap, and Arbitrage scheme categories.",
-    stat1Label: "RANKINGS",
-    stat1Val: "Top Quartile Schemes",
-    stat2Label: "RISK METRICS",
-    stat2Val: "Sharpe & Alpha Ratios",
-  },
-  {
-    slug: "nav-finder",
-    title: "NAV Finder",
-    badge: "NET ASSET VALUE",
-    badgeType: "teal",
-    desc: "Look up daily historical Net Asset Values (NAV), dividend histories, and portfolio growth curves.",
-    stat1Label: "DATA UPDATES",
-    stat1Val: "Daily Real-Time NAV",
-    stat2Label: "HISTORY ARCHIVE",
-    stat2Val: "10+ Years Historical",
-  },
-];
-
-export const ALL_CALCULATOR_CARDS = [...INVESTMENT_CALCULATOR_CARDS, ...MF_TOOLS_CARDS];
+import { INVESTMENT_CALCULATOR_CARDS, MF_TOOLS_CARDS } from "@/content/calcCards";
 
 /**
  * Clean Line-Art SVG Icons matching Image 3 specification
@@ -435,6 +196,20 @@ function renderLineArtIcon(slug: string) {
   }
 }
 
+/** Minimal line-art tiles for all 14 investment calculators (used on /calculator and the home page). */
+export function CalcTiles({ limit }: { limit?: number } = {}) {
+  return (
+    <div className="calc-minimal-14-grid">
+      {INVESTMENT_CALCULATOR_CARDS.slice(0, limit).map((item) => (
+        <Link key={item.slug} href={`/calculator/${item.slug}`} className="calc-minimal-card">
+          <div className="calc-minimal-icon-box">{renderLineArtIcon(item.slug)}</div>
+          <h3 className="calc-minimal-title">{item.title}</h3>
+        </Link>
+      ))}
+    </div>
+  );
+}
+
 /**
  * Main Calculator Hub Page (/calculator)
  * Shows the 14 minimalist cards with line-art icons matching Reference Image 3.
@@ -450,21 +225,7 @@ export function CalcHub() {
           <p>Explore our complete suite of milestone goal planning, systematic compounding, and debt amortization tools.</p>
         </div>
 
-        {/* 14 Minimalist Cards Grid matching Image 3 */}
-        <div className="calc-minimal-14-grid">
-          {INVESTMENT_CALCULATOR_CARDS.map((item) => (
-            <Link
-              key={item.slug}
-              href={`/calculator/${item.slug}`}
-              className="calc-minimal-card"
-            >
-              <div className="calc-minimal-icon-box">
-                {renderLineArtIcon(item.slug)}
-              </div>
-              <h3 className="calc-minimal-title">{item.title}</h3>
-            </Link>
-          ))}
-        </div>
+        <CalcTiles />
 
         {/* Regulatory Disclaimer matching Image 3 footer text */}
         <p className="calc-statutory-disclaimer-note">

@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const calc = ALL_CALCS.find((c) => c.slug === slug);
   if (!calc) return { title: "Calculator Not Found" };
   return {
-    title: `${calc.title} | Shah Financial Services`,
+    title: `${calc.title}`,
     description: `Use our free ${calc.title} to project your wealth and plan your financial goals.`,
   };
 }

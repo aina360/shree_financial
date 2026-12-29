@@ -3,7 +3,7 @@ import PageHero from "@/components/PageHero";
 import CommissionPdfViewer from "@/components/CommissionPdfViewer";
 
 export const metadata: Metadata = {
-  title: "Scheme-Wise Commission Disclosure | Shah Financial Services",
+  title: "Scheme-Wise Commission Disclosure",
   description:
     "Review brokerage and trail commission structure disclosures across 28 registered Asset Management Companies (AMCs) distributed by Shah Financial Services.",
 };

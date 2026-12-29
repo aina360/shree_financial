@@ -4,7 +4,7 @@ import { CalcHub } from "@/components/CalcHub";
 import { INVEST_CALCS } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: "Financial Calculators Hub | Shah Financial Services",
+  title: "Financial Calculators Hub",
   description:
     "Comprehensive suite of financial calculators including SIP, Lumpsum, STP, SWP, Retirement Corpus, Education, and Loan EMIs.",
 };

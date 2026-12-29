@@ -24,6 +24,7 @@ import {
   Heart,
   GraduationCap,
   Receipt,
+  ArrowRight,
 } from "lucide-react";
 
 export type CalcMode = "lumpsum" | "sip";
@@ -934,62 +935,111 @@ export default function ModernCalculator({
   const gainsStroke = (Math.min(100, Math.max(0, calcOutput.donutPercent)) / 100) * circumference;
   const principalStroke = circumference - gainsStroke;
 
-  return (
-    <div className="theme-calc-container">
-      {/* Top Header Row with Badges, Title, Mode Switcher, and Reset */}
-      <div className="theme-calc-header">
-        <div className="theme-calc-header-left">
-          <div className="theme-calc-badges-row">
-            <span className="badge-investment">{config.badge}</span>
-            <span className="badge-core-tool">{config.tag}</span>
-            {showModeSwitcher && (
-              <div className="theme-mode-tabs">
-                <Link
-                  href="/calculator/lumpsum-calculator"
-                  className={`theme-mode-tab ${activeSlug === "lumpsum-calculator" ? "active" : ""}`}
-                >
-                  Lumpsum
-                </Link>
-                <Link
-                  href="/calculator/sip-calculator"
-                  className={`theme-mode-tab ${activeSlug === "sip-calculator" ? "active" : ""}`}
-                >
-                  Monthly SIP
-                </Link>
-              </div>
-            )}
-          </div>
+  // Rule of 72 and Multipliers (Image 1 specification)
+  const currentRate = values.rate ?? 12;
+  const currentYears = values.years ?? 10;
+  const doublingYears = (72 / Math.max(1, currentRate)).toFixed(1);
+  const capitalMultiple = (calcOutput.maturityVal / Math.max(1, calcOutput.primaryVal)).toFixed(2);
+  const principalPct = Math.max(5, Math.min(95, 100 - calcOutput.donutPercent));
+  const gainsPct = 100 - principalPct;
 
-          <h2 className="theme-calc-title">{config.title}</h2>
-          <p className="theme-calc-sub">{config.desc}</p>
+  // Helper for slider quick preset pills (Image 1 specification)
+  const getSliderPresets = (sliderId: string, isCurrency?: boolean) => {
+    if (sliderId === 'rate' || sliderId === 'inflation') {
+      return [
+        { label: '10% p.a.', val: 10 },
+        { label: '12% p.a.', val: 12 },
+        { label: '14% p.a.', val: 14 },
+        { label: '16% p.a.', val: 16 },
+      ];
+    }
+    if (sliderId === 'years') {
+      return [
+        { label: '3 Years', val: 3 },
+        { label: '5 Years', val: 5 },
+        { label: '10 Years', val: 10 },
+        { label: '15 Years', val: 15 },
+      ];
+    }
+    if (isCurrency) {
+      if (activeSlug === 'sip-calculator' || activeSlug === 'sip-performance') {
+        return [
+          { label: '₹2,500', val: 2500 },
+          { label: '₹5,000', val: 5000 },
+          { label: '₹10,000', val: 10000 },
+          { label: '₹25,000', val: 25000 },
+          { label: '₹50,000', val: 50000 },
+        ];
+      }
+      return [
+        { label: '₹10,000', val: 10000 },
+        { label: '₹1 Lakh', val: 100000 },
+        { label: '₹5 Lakhs', val: 500000 },
+        { label: '₹10 Lakhs', val: 1000000 },
+        { label: '₹25 Lakhs', val: 2500000 },
+      ];
+    }
+    return [];
+  };
+
+  // Split title into 2 words for Image 1 two-tone title: "Lumpsum [Calculator]"
+  const titleParts = config.title.split(' ');
+  const firstTitleWord = titleParts[0];
+  const secondTitleWords = titleParts.slice(1).join(' ') || 'Calculator';
+
+  return (
+    <div className="theme-calc-container image1-calc-root">
+      {/* 1. Top Centered Header with Eyebrow Pill and Two-Tone Title (Image 1) */}
+      <div className="image1-header-center">
+        <div className="image1-eyebrow-capsule">
+          <Sparkles size={13} className="text-amber-500" />
+          <span>{config.badge === 'INVESTMENT' ? 'ONE-TIME CAPITAL COMPOUNDING' : `${config.badge} COMPOUNDING`}</span>
         </div>
 
-        <button type="button" className="theme-calc-reset-btn" onClick={handleReset}>
-          <RotateCcw size={14} />
-          <span>Reset</span>
-        </button>
+        <h1 className="image1-main-title">
+          {firstTitleWord} <span className="gold-title-word">{secondTitleWords}</span>
+        </h1>
+
+        <p className="image1-sub-desc">{config.desc}</p>
+
+        {showModeSwitcher && (
+          <div className="image1-mode-switch-row">
+            <Link
+              href="/calculator/lumpsum-calculator"
+              className={`image1-mode-pill ${activeSlug === 'lumpsum-calculator' ? 'active' : ''}`}
+            >
+              Lumpsum Investment
+            </Link>
+            <Link
+              href="/calculator/sip-calculator"
+              className={`image1-mode-pill ${activeSlug === 'sip-calculator' ? 'active' : ''}`}
+            >
+              Monthly SIP
+            </Link>
+          </div>
+        )}
       </div>
 
-      {/* Main Grid: Parameters on Left, 3 Metric Cards on Right */}
-      <div className="theme-calc-top-grid">
-        {/* Left: Parameters & Inputs Card */}
-        <div className="theme-calc-inputs-card">
-          <div className="inputs-card-header">
-            <h3>Parameters &amp; Inputs</h3>
-            <span className="badge-live-calc">LIVE CALCULATION</span>
-          </div>
-
-          <div className="inputs-controls-stack">
+      {/* 2. Main Top Grid: Inputs on Left, 2 Structured Cards on Right (Image 1) */}
+      <div className="image1-main-grid">
+        {/* Left Column: Input Sliders & Quick Preset Pills */}
+        <div className="image1-inputs-card">
+          <div className="image1-inputs-stack">
             {config.sliders.map((s) => {
               const currentVal = values[s.id] ?? s.defaultVal;
+              const presets = getSliderPresets(s.id, s.isCurrency);
+
               return (
-                <div className="theme-input-group" key={s.id}>
-                  <div className="input-label-row">
-                    <label htmlFor={`theme-${s.id}`}>{s.label}</label>
-                    <div className="input-value-pill">
-                      {s.isCurrency && <span className="pill-currency">₹</span>}
+                <div className="image1-slider-row" key={s.id}>
+                  <div className="image1-label-input-flex">
+                    <label htmlFor={`image1-${s.id}`} className="image1-input-label">
+                      {s.label}
+                    </label>
+
+                    <div className="image1-value-box">
+                      {s.isCurrency && <span className="currency-prefix">₹</span>}
                       <input
-                        id={`theme-${s.id}`}
+                        id={`image1-${s.id}`}
                         type="number"
                         min={s.min}
                         max={s.max}
@@ -1000,12 +1050,14 @@ export default function ModernCalculator({
                           if (!isNaN(v)) updateVal(s.id, v);
                         }}
                         aria-label={s.label}
+                        className="image1-number-input"
                       />
-                      {!s.isCurrency && <span className="pill-percent">{s.unit}</span>}
+                      {!s.isCurrency && <span className="unit-suffix">{s.unit}</span>}
                     </div>
                   </div>
 
-                  <div className="slider-wrapper">
+                  {/* Range Slider */}
+                  <div className="image1-slider-track-wrap">
                     <input
                       type="range"
                       min={s.min}
@@ -1013,248 +1065,161 @@ export default function ModernCalculator({
                       step={s.step}
                       value={currentVal}
                       onChange={(e) => updateVal(s.id, Number(e.target.value))}
-                      className="theme-range-slider"
+                      className="image1-range-slider"
                     />
-                    <div className="slider-limits">
+                    <div className="image1-slider-guide-marks">
                       <span>{s.isCurrency ? formatCompactInr(s.min) : `${s.min} ${s.unit}`}</span>
+                      {s.id === 'rate' && <span className="guide-mid">12% (Equity average)</span>}
+                      {s.id === 'amount' && <span className="guide-mid">₹50 Lakhs</span>}
                       <span>{s.isCurrency ? formatCompactInr(s.max) : `${s.max} ${s.unit}`}</span>
                     </div>
                   </div>
+
+                  {/* Quick Preset Pills matching Image 1 */}
+                  {presets.length > 0 && (
+                    <div className="image1-preset-pills-row">
+                      {presets.map((p) => (
+                        <button
+                          key={p.label}
+                          type="button"
+                          className={`image1-preset-pill ${currentVal === p.val ? 'active' : ''}`}
+                          onClick={() => updateVal(s.id, p.val)}
+                        >
+                          {p.label}
+                        </button>
+                      ))}
+                    </div>
+                  )}
                 </div>
               );
             })}
           </div>
 
-          {/* Info callout */}
-          <div className="theme-calc-tip-box">
-            <span className="tip-bulb">💡</span>
-            <p>{config.tip}</p>
+          <div className="image1-input-bottom-row">
+            <button type="button" className="image1-reset-btn" onClick={handleReset}>
+              <RotateCcw size={13} />
+              <span>Reset to Defaults</span>
+            </button>
+            <span className="image1-hint-note">Real-time dynamic compounding preview</span>
           </div>
         </div>
 
-        {/* Right: 3 Stacked Cards */}
-        <div className="theme-calc-metrics-stack">
-          {/* Card 1: Maturity Value (Dark Card) */}
-          <div className="metric-card dark-maturity-card">
-            <div className="metric-top-label">
-              <TrendingUp size={15} className="metric-icon" />
-              <span>{calcOutput.maturityLabel}</span>
-            </div>
-            <div className="metric-huge-number text-neon-green">
-              {formatCompactInr(calcOutput.maturityVal)}
-            </div>
-            <div className="metric-sub-label">{calcOutput.maturitySub}</div>
-          </div>
+        {/* Right Column: Dark Maturity Card (Top) + Rule of 72 Card (Bottom) */}
+        <div className="image1-right-stack">
+          {/* Card A: Dark Midnight Maturity Card (Image 1) */}
+          <div className="image1-dark-maturity-card">
+            <span className="dark-card-eyebrow">{calcOutput.maturityLabel}</span>
+            <div className="dark-card-huge-number">{formatCompactInr(calcOutput.maturityVal)}</div>
 
-          {/* Card 2: Primary Invested (White Card) */}
-          <div className="metric-card light-metric-card">
-            <div className="metric-top-label text-slate-500">
-              <span className="metric-symbol">₹</span>
-              <span>{calcOutput.primaryLabel}</span>
-            </div>
-            <div className="metric-huge-number text-slate-900">
-              {formatCompactInr(calcOutput.primaryVal)}
-            </div>
-            <div className="metric-sub-label">{calcOutput.primarySub}</div>
-          </div>
-
-          {/* Card 3: Estimated Gain / Secondary (White Card) */}
-          <div className="metric-card light-metric-card">
-            <div className="metric-top-label text-slate-500">
-              <Sparkles size={14} className="text-emerald-500" />
-              <span>{calcOutput.secondaryLabel}</span>
-            </div>
-            <div className="metric-huge-number text-emerald-600">
-              {formatCompactInr(calcOutput.secondaryVal)}
-            </div>
-            <div className="metric-sub-label">{calcOutput.secondarySub}</div>
-          </div>
-        </div>
-      </div>
-
-      {/* Middle Section: Table on Left, Yield Breakdown & Investor Awareness on Right */}
-      <div className="theme-calc-middle-grid">
-        {/* Left Column: Progression Table */}
-        <div className="theme-calc-table-card">
-          <div className="table-card-header">
-            <div className="table-header-col">YEAR</div>
-            <div className="table-header-col">INITIAL CAPITAL</div>
-            <div className="table-header-col text-right">
-              <span>PROJECTED VALUE</span>
-              <div className="table-nav-arrows">
-                <button
-                  type="button"
-                  className="table-nav-btn"
-                  title="Scroll to Top"
-                  onClick={() => scrollToTable("top")}
-                >
-                  Top <ChevronUp size={13} />
-                </button>
-                <button
-                  type="button"
-                  className="table-nav-btn"
-                  title="Scroll to End"
-                  onClick={() => scrollToTable("end")}
-                >
-                  End <ChevronDown size={13} />
-                </button>
+            <div className="dark-card-stats-split">
+              <div className="dark-stat-col">
+                <span className="dark-stat-label">Initial Capital</span>
+                <strong className="dark-stat-val">{formatCompactInr(calcOutput.primaryVal)}</strong>
+              </div>
+              <div className="dark-stat-col text-right">
+                <span className="dark-stat-label">Est. Capital Gain</span>
+                <strong className="dark-stat-val text-emerald-gains">
+                  +{formatCompactInr(calcOutput.secondaryVal)}
+                </strong>
               </div>
             </div>
-          </div>
 
-          <div className="table-rows-scroll" ref={tableScrollRef}>
-            {calcOutput.progression.map((row) => (
-              <div className="theme-table-row" key={row.year}>
-                <div className="theme-td td-year">Year {row.year}</div>
-                <div className="theme-td td-initial">{formatCompactInr(row.initialCapital)}</div>
-                <div className="theme-td td-projected text-neon-table">
-                  {formatCompactInr(row.projectedValue)}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
+            <div className="dark-multiple-row">
+              <span className="dark-multiple-label">Capital Growth Multiple:</span>
+              <strong className="dark-multiple-val">{capitalMultiple}x</strong>
+            </div>
 
-        {/* Right Column: Yield Breakdown + Investor Awareness */}
-        <div className="theme-calc-middle-right">
-          {/* Yield Breakdown Donut Card */}
-          <div className="yield-breakdown-card">
-            <div className="yield-card-title">YIELD BREAKDOWN</div>
-            <div className="yield-chart-container">
-              <div className="donut-svg-wrapper">
-                <svg width="150" height="150" viewBox="0 0 130 130" className="donut-chart">
-                  {/* Background Principal Ring */}
-                  <circle
-                    cx="65"
-                    cy="65"
-                    r={donutRadius}
-                    fill="transparent"
-                    stroke="#94a3b8"
-                    strokeWidth="14"
-                  />
-                  {/* Foreground Gains Ring */}
-                  <circle
-                    cx="65"
-                    cy="65"
-                    r={donutRadius}
-                    fill="transparent"
-                    stroke="#22c55e"
-                    strokeWidth="14"
-                    strokeDasharray={`${gainsStroke} ${principalStroke}`}
-                    strokeDashoffset={circumference / 4}
-                    strokeLinecap="round"
-                    style={{ transition: "stroke-dasharray 0.3s ease" }}
-                  />
-                </svg>
-                <div className="donut-center-content">
-                  <span className="donut-center-sub">{calcOutput.donutLabel}</span>
-                  <span className="donut-center-main">{calcOutput.donutPercent}%</span>
-                </div>
-              </div>
-
-              <div className="donut-legend-row">
-                <div className="legend-entry">
-                  <span className="legend-color-dot dot-principal" />
-                  <span>{calcOutput.donutLegend[0]}</span>
-                </div>
-                <div className="legend-entry">
-                  <span className="legend-color-dot dot-gains" />
-                  <span>{calcOutput.donutLegend[1]}</span>
-                </div>
-              </div>
+            {/* Two-Tone Progress Bar */}
+            <div className="dark-progress-track">
+              <div
+                className="dark-progress-bar principal-bar"
+                style={{ width: `${principalPct}%` }}
+                title={`Principal: ${principalPct}%`}
+              />
+              <div
+                className="dark-progress-bar gains-bar"
+                style={{ width: `${gainsPct}%` }}
+                title={`Gains: ${gainsPct}%`}
+              />
+            </div>
+            <div className="dark-progress-labels">
+              <span>Principal ({principalPct}%)</span>
+              <span className="text-right">Gains ({gainsPct}%)</span>
             </div>
           </div>
 
-          {/* Investor Awareness Dark Navy Card */}
-          <div className="investor-awareness-card">
-            <div className="awareness-header">
-              <CheckCircle2 size={15} className="text-emerald-400" />
-              <span>INVESTOR AWARENESS</span>
+          {/* Card B: Rule of 72 Benchmark Card in Warm Gold (Image 1) */}
+          <div className="image1-rule72-benchmark-card">
+            <div className="rule72-header-row">
+              <Sparkles size={14} className="text-amber-600" />
+              <span className="rule72-eyebrow">THE RULE OF 72 BENCHMARK</span>
             </div>
 
-            <ul className="awareness-check-list">
-              {config.awareness.map((item, idx) => (
-                <li key={idx}>
-                  <CheckCircle2 size={14} className="check-icon" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
+            <h3 className="rule72-title">How Fast Your Capital Doubles</h3>
 
-            <Link href="/contact" className="awareness-enquire-btn">
-              <span>Enquire with Our Team →</span>
+            <p className="rule72-desc">
+              At {currentRate}% CAGR, by the Rule of 72 (72 ÷ {currentRate}), your capital doubles every{' '}
+              <b>{doublingYears} years</b>. Over {currentYears} years, your money will multiply by{' '}
+              <b>{capitalMultiple} times</b>!
+            </p>
+
+            <div className="rule72-summary-table">
+              <div className="rule72-row">
+                <span>Starting Capital:</span>
+                <strong>{formatCompactInr(calcOutput.primaryVal)}</strong>
+              </div>
+              <div className="rule72-row">
+                <span>Estimated Compounded Gains:</span>
+                <strong className="text-emerald-gains">+{formatCompactInr(calcOutput.secondaryVal)}</strong>
+              </div>
+              <div className="rule72-row total-row">
+                <span>Final Portfolio Value:</span>
+                <strong>{formatCompactInr(calcOutput.maturityVal)}</strong>
+              </div>
+            </div>
+
+            <Link href="/contact" className="rule72-cta-btn">
+              <span>Inquire for {firstTitleWord} Investment</span>
+              <ArrowRight size={14} />
             </Link>
           </div>
         </div>
       </div>
 
-      {/* Bottom Full-Width Card: Compound Growth Curve */}
-      <div className="compound-growth-card">
-        <div className="growth-curve-header">
-          <span className="growth-curve-title">COMPOUND GROWTH CURVE</span>
-          <div className="growth-curve-legend">
-            <div className="legend-line-item">
-              <span className="legend-line line-future" />
-              <span>Future Value</span>
-            </div>
-            <div className="legend-line-item">
-              <span className="legend-line line-initial" />
-              <span>Initial Capital</span>
-            </div>
-          </div>
+      {/* 3. Bottom Section: Yearly Capital Growth Progression Table (Image 1) */}
+      <div className="image1-progression-card">
+        <div className="progression-head">
+          <h2 className="progression-title">Yearly Capital Growth Progression</h2>
+          <p className="progression-sub">
+            Track the compounding progression on your {formatCompactInr(calcOutput.primaryVal)} investment across{' '}
+            {currentYears} years.
+          </p>
         </div>
 
-        <div className="growth-svg-container">
-          <svg
-            viewBox={`0 0 ${chartWidth} ${chartHeight}`}
-            preserveAspectRatio="none"
-            className="growth-svg"
-          >
-            <defs>
-              <linearGradient id="areaGradient" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#3b82f6" stopOpacity="0.25" />
-                <stop offset="100%" stopColor="#3b82f6" stopOpacity="0.0" />
-              </linearGradient>
-            </defs>
-
-            {/* Baseline horizontal line for initial capital */}
-            <line
-              x1="20"
-              y1={chartHeight - 35}
-              x2={chartWidth - 20}
-              y2={chartHeight - 35}
-              stroke="#cbd5e1"
-              strokeDasharray="4 4"
-              strokeWidth="1.5"
-            />
-
-            {/* Shaded Area */}
-            {areaPath && <path d={areaPath} fill="url(#areaGradient)" />}
-
-            {/* Line Curve */}
-            {svgPath && (
-              <path
-                d={svgPath}
-                fill="none"
-                stroke="#2563eb"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            )}
-
-            {/* End Node Dot */}
-            {points.length > 0 && (
-              <circle
-                cx={points[points.length - 1].x}
-                cy={points[points.length - 1].y}
-                r="4.5"
-                fill="#2563eb"
-                stroke="#ffffff"
-                strokeWidth="2"
-              />
-            )}
-          </svg>
+        <div className="progression-table-wrapper">
+          <table className="image1-growth-table">
+            <thead>
+              <tr>
+                <th className="th-year">YEAR</th>
+                <th className="th-principal">INITIAL PRINCIPAL</th>
+                <th className="th-gains">CUMULATIVE GAINS</th>
+                <th className="th-total text-right">TOTAL PORTFOLIO VALUE</th>
+              </tr>
+            </thead>
+            <tbody>
+              {calcOutput.progression.map((row) => {
+                const cumulativeGain = Math.max(0, row.projectedValue - row.initialCapital);
+                return (
+                  <tr key={row.year}>
+                    <td className="td-year">Year {row.year}</td>
+                    <td className="td-principal">{formatInr(row.initialCapital)}</td>
+                    <td className="td-gains text-emerald-gains">+{formatInr(cumulativeGain)}</td>
+                    <td className="td-total text-right font-bold">{formatInr(row.projectedValue)}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
         </div>
       </div>
     </div>

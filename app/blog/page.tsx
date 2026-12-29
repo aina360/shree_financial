@@ -4,7 +4,7 @@ import BlogView from "@/components/BlogView";
 import posts from "@/content/blog.json";
 
 export const metadata: Metadata = {
-  title: "Financial Knowledge & Live Market Feeds | Shah Financial Services",
+  title: "Financial Knowledge & Live Market Feeds",
   description:
     "Real-time market insights, mutual fund updates, and investor education curated from MoneyControl, ET Mutual Funds, Mint Money, and Shah Financial Services.",
 };

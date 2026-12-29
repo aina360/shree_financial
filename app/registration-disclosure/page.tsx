@@ -3,7 +3,7 @@ import PageHero from "@/components/PageHero";
 import { ShieldCheck, Info } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Registration & Commission Disclosure | Shah Financial Services",
+  title: "Registration & Commission Disclosure",
   description:
     "Indicative Trail Commission Range Across Scheme Categories (p.a.) as per AMFI/SEBI regulatory distribution guidelines.",
 };

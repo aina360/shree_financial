@@ -1,11 +1,10 @@
-import { NextResponse } from "next/server";
+import { connection, NextResponse } from "next/server";
 import { fetchLiveBlogs } from "@/lib/blogs";
 
 export async function GET(request: Request) {
-  // Prevent build-time external fetch rejections during Next.js SSG prerender phase
-  if (process.env.NEXT_PHASE === "phase-production-build") {
-    return NextResponse.json({ articles: [] });
-  }
+  // Opt out of build-time prerendering so the feed is fetched live on every request
+  // (otherwise the build bakes in an empty list and the news widgets stay blank in production).
+  await connection();
 
   const { searchParams } = new URL(request.url);
   const limit = Number(searchParams.get("limit")) || 32;

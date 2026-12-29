@@ -6,7 +6,7 @@ import { PARTNERS } from "@/content/site";
 import { ArrowRight, Sparkles, CheckCircle2 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "About Us | Shah Financial Services",
+  title: "About Us",
   description:
     "Learn about Shah Financial Services — founded in 2007 in Khambhat, Gujarat. Meet our team of dedicated partners guiding families with ethical mutual fund and PMS distribution.",
 };

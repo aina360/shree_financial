@@ -115,7 +115,7 @@ export default function Header() {
               onMouseLeave={handleMouseLeave}
             >
               <Link
-                href="/services"
+                href="/#services"
                 className={`nav-link ${path.startsWith("/services") ? "active" : ""}`}
                 onClick={close}
               >
@@ -125,19 +125,6 @@ export default function Header() {
               <div
                 className={`dd dd-vertical-services ${activeDropdown === "services" ? "open" : ""}`}
               >
-                {/* 1. All Services Top Link */}
-                <Link
-                  href="/services"
-                  className="dd-vertical-item"
-                  onClick={close}
-                >
-                  <div className="dd-item-text-stack">
-                    <strong className="dd-item-title">All Services</strong>
-                    <span className="dd-item-sub">Explore complete mutual fund solutions</span>
-                  </div>
-                  <ChevronRight size={14} className="dd-item-arrow" />
-                </Link>
-
                 {/* 2. Service Items */}
                 {SERVICES.map((s) => (
                   <Link
@@ -221,7 +208,6 @@ export default function Header() {
                 <ChevronDown size={16} />
               </summary>
               <div className="mobile-sub">
-                <Link href="/services">All Services Overview</Link>
                 {SERVICES.map((s) => (
                   <Link key={s.slug} href={`/${s.slug}`}>
                     {s.label}

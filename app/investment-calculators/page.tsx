@@ -4,7 +4,7 @@ import { CalcGroup } from "@/components/CalcHub";
 import { INVEST_CALCS, SIP_NOTE } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: "Investment Calculators | Shah Financial Services",
+  title: "Investment Calculators",
   description: "Calculate SIP, Lumpsum, SWP, STP, Retirement Corpus, and Life Insurance needs.",
 };
 

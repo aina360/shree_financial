@@ -19,12 +19,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   if (slug === "scheme-wise-commission-disclosure") {
     return {
-      title: "Scheme-Wise Commission Disclosure | Shah Financial Services",
+      title: "Scheme-Wise Commission Disclosure",
       description: "Review brokerage and trail commission disclosures for 28 registered AMCs.",
     };
   }
   const t = S[slug]?.title ?? L[slug]?.title;
-  return t ? { title: `${t} | Shah Financial Services` } : {};
+  return t ? { title: `${t}` } : {};
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {

@@ -1,0 +1,15 @@
+# Netlify build settings for this Next.js site.
+# Netlify builds the app and serves it with its Next.js runtime, so no index.html is needed
+# and the live news feed (/api/blogs) keeps working.
+[build]
+  # install first so the build also works when the uploaded folder has no node_modules
+  command = "npm install --no-audit --no-fund && npm run build"
+  # Next.js output folder. (A drag-and-drop site defaults this to the project root, which Netlify rejects.)
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+  NEXT_TELEMETRY_DISABLED = "1"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"

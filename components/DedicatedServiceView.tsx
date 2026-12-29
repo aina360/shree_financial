@@ -212,7 +212,6 @@ export default function DedicatedServiceView({ slug, service }: ServiceViewProps
     ],
   };
 
-  const otherServices = SERVICES.filter((s) => s.slug !== slug);
   const contentSections = service.sections.filter((s) => s.html);
 
   return (
@@ -291,14 +290,77 @@ export default function DedicatedServiceView({ slug, service }: ServiceViewProps
         </div>
       </section>
 
-      {/* 3. Main Content & Sidebar (Simple Cards Layout) */}
+      {/* 3. Main Content & Sidebar Layout (Image 4 Specification: Left Sidebar + Right Content) */}
       <section className="section white svc-body-section">
         <div className="wrap">
-          <div className="svc-content-layout">
-            {/* Left Column: Simple Cards for all Service Sections */}
-            <div className="svc-primary-cards">
+          <div className="svc-image4-layout">
+            {/* LEFT COLUMN: Sticky Services Navigation & "Start your goal today" Card (Image 4) */}
+            <aside className="svc-image4-sidebar">
+              {/* Card 1: contents of THIS service only */}
+              <div className="image4-services-nav-card">
+                <span className="image4-nav-eyebrow">ON THIS PAGE</span>
+                <nav className="image4-nav-list" aria-label="On this page">
+                  {contentSections.map((sec, idx) => (
+                    <a key={idx} href={"#sec-" + idx} className="image4-nav-item">
+                      <div className="image4-item-icon-box"><span className="toc-num">{"0" + (idx + 1)}</span></div>
+                      <span className="image4-item-label">{sec.h}</span>
+                    </a>
+                  ))}
+                </nav>
+              </div>
+
+              {/* Card 2: "Start your goal today" Dark Navy Card (Image 4) */}
+              <div className="image4-start-goal-card">
+                <h3 className="start-goal-title">Start your goal today</h3>
+                <p className="start-goal-sub">Speak with our team or begin online.</p>
+
+                <div className="start-goal-phone-block">
+                  <a href={tel(SITE.phones[0])} className="start-goal-phone-link">
+                    <Phone size={15} className="phone-icon text-amber-400" />
+                    <span>{SITE.phones[0]}</span>
+                  </a>
+                  {SITE.phones[1] && (
+                    <a href={tel(SITE.phones[1])} className="start-goal-phone-link">
+                      <Phone size={15} className="phone-icon text-amber-400" />
+                      <span>{SITE.phones[1]}</span>
+                    </a>
+                  )}
+                </div>
+
+                <a
+                  href={`https://wa.me/${SITE.whatsapp}?text=Hello%20Shah%20Financial%20Services,%20I%20have%20an%20inquiry%20regarding%20${encodeURIComponent(service.title)}.`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="start-goal-wa-btn"
+                >
+                  <MessageCircle size={15} />
+                  <span>Chat on WhatsApp</span>
+                  <ExternalLink size={13} />
+                </a>
+
+                <Link href="/contact" className="start-goal-consult-link">
+                  <span>Book Free In-Person Review →</span>
+                </Link>
+              </div>
+
+              {/* Card 3: Key Highlights */}
+              <div className="svc-side-card">
+                <h3 className="side-card-title">Key Highlights</h3>
+                <ul className="side-highlights-list">
+                  {meta.highlights.map((h) => (
+                    <li key={h} className="side-highlight-item">
+                      <CheckCircle2 size={16} className="text-emerald-600 flex-shrink-0" />
+                      <span>{h}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </aside>
+
+            {/* RIGHT COLUMN: Clean Separate Content Cards (Image 4) */}
+            <div className="svc-image4-content-col">
               {contentSections.map((sec, idx) => (
-                <div key={idx} className="svc-simple-card">
+                <div key={idx} id={"sec-" + idx} className="svc-simple-card">
                   <div className="svc-card-header">
                     <span className="svc-card-step-badge">0{idx + 1}</span>
                     <h2 className="svc-card-heading">{sec.h}</h2>
@@ -349,96 +411,21 @@ export default function DedicatedServiceView({ slug, service }: ServiceViewProps
                   <ArrowRight size={15} />
                 </Link>
               </div>
-            </div>
 
-            {/* Right Column: Sticky Sidebar Simple Cards */}
-            <aside className="svc-sidebar-cards">
-              {/* Card 1: Key Highlights */}
-              <div className="svc-side-card">
-                <h3 className="side-card-title">Key Highlights</h3>
-                <ul className="side-highlights-list">
-                  {meta.highlights.map((h) => (
-                    <li key={h} className="side-highlight-item">
-                      <CheckCircle2 size={16} className="text-emerald-600 flex-shrink-0" />
-                      <span>{h}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* Card 2: Speak with Our Team */}
-              <div className="svc-side-card help-side-card">
-                <div className="help-icon-bubble">
-                  <Phone size={22} />
-                </div>
-                <h3 className="side-card-title">Speak with Our Team</h3>
-                <p className="help-side-text">
-                  Have questions about this service? Speak directly with our AMFI registered specialists in Khambhat.
-                </p>
-
-                <div className="help-direct-phones">
-                  {SITE.phones.slice(0, 2).map((p) => (
-                    <a key={p} href={tel(p)} className="help-phone-row">
-                      <Phone size={14} className="text-indigo-600" />
-                      <span>{p}</span>
-                    </a>
-                  ))}
-                </div>
-
-                <a
-                  href={`https://wa.me/${SITE.whatsapp}?text=Hello%20Shah%20Financial%20Services,%20I%20have%20an%20inquiry%20regarding%20${encodeURIComponent(service.title)}.`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="side-whatsapp-action"
-                >
-                  <MessageCircle size={16} />
-                  <span>Chat on WhatsApp</span>
-                  <ExternalLink size={13} />
-                </a>
-
-                <Link href="/contact" className="side-consult-btn">
-                  Book Free Consultation →
-                </Link>
-              </div>
-
-              {/* Card 3: Regulatory Notice */}
+              {/* Regulatory Notice Card */}
               <div className="svc-side-card compliance-side-card">
-                <span className="compliance-tag">Regulatory Disclosure</span>
+                <span className="compliance-tag">Regulatory Notice</span>
                 <p className="compliance-text">
                   Mutual Fund investments are subject to market risks. Please read all scheme-related documents
                   carefully before investing. Past performance is not indicative of future returns. Shah Financial
                   Services is an AMFI registered Mutual Fund Distributor (ARN-173086).
                 </p>
               </div>
-            </aside>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 4. Explore Other Services Grid (Simple Cards) */}
-      <section className="section tight other-services-section">
-        <div className="wrap">
-          <div className="sec-head center">
-            <span className="eyebrow">More Solutions</span>
-            <h2>Explore Our Other Services</h2>
-            <p>Comprehensive financial solutions designed to protect and compound your family wealth.</p>
           </div>
-
-          <div className="other-services-grid">
-            {otherServices.map((s) => (
-              <Link key={s.slug} href={`/${s.slug}`} className="other-service-simple-card">
-                <div className="other-svc-icon-box">
-                  <img src={s.icon} alt="" className="other-svc-icon" />
-                </div>
-                <h4 className="other-svc-title">{s.label}</h4>
-                <span className="other-svc-action">
-                  Learn More <ArrowRight size={14} className="arrow" />
-                </span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-    </div>
   );
 }

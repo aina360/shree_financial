@@ -156,14 +156,16 @@ export default function Footer() {
             </p>
             <div className="regulatory-credentials-centered">
               <p>
-                AMFI Registered Mutual Fund Distributor | ARN: <strong>ARN-173086</strong> | Date:{" "}
-                <strong>09/11/2020</strong> | Valid Till: <strong>11/11/2029</strong>
+                AMFI Registered Mutual Fund Distributor | ARN: <strong>ARN-173086</strong> | Inception: <strong>2007</strong> | Valid Till: <strong>11-NOV-2029</strong>
               </p>
               <p>
-                For Grievances contact: <strong>+91 8141112000 / +91 9825423773</strong> | Email:{" "}
+                For Grievances contact: <strong>+91 9825423773</strong> | Grievance Officer: <strong>Mr. Ronak Nalinkumar Shah</strong> | Email:{" "}
                 <a href={`mailto:${SITE.email}`} className="footer-gold-link">
                   {SITE.email}
                 </a>
+              </p>
+              <p className="apmi-text">
+                APMI Registration (PMS): <strong>APRN-04142</strong> (Validity: 30-Jun-2026 to 29-Jun-2029)
               </p>
             </div>
           </div>

@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Contact Us | Shah Financial Services",
+  title: "Contact Us",
   description:
     "Connect with Shah Financial Services in Khambhat, Gujarat. Call +91 8141112000, chat on WhatsApp, or book a free financial portfolio consultation.",
 };
